@@ -1,0 +1,123 @@
+workspace:
+  # Directories the MCP server is allowed to access.
+  # Relative paths are resolved against the local-pc-mcp repository root.
+  # Copy this file to config.yaml and replace with your own workspace paths,
+  # e.g. "C:/Users/<YourName>/Projects".
+  allowed_roots:
+    - "./workspace"
+  # Files and directories protected from MCP self-modification (write_file / apply_patch).
+  # Relative paths are resolved against the local-pc-mcp repository root.
+  protected_paths:
+    - "config.yaml"
+    - "config.example.yaml"
+    - "security.py"
+    - "auth.py"
+    - "server.py"
+    - ".env.local"
+    - "pyproject.toml"
+    - "tools"
+    - "scripts"
+    - "logs/oauth_state.json"
+    - "logs/audit.jsonl"
+  sensitive_dir_names:
+    - ".ssh"
+    - ".gnupg"
+    - ".aws"
+    - ".kube"
+    - "Chrome"
+    - "Edge"
+  sensitive_file_patterns:
+    - ".env"
+    - ".env.*"
+    - "*.pem"
+    - "*.key"
+    - "*.p12"
+    - "*.pfx"
+    - "id_rsa"
+    - "id_rsa.*"
+    - "id_ed25519"
+    - "id_ed25519.*"
+    - "oauth_state.*"
+
+security:
+  kill_switch_file: "~/.mcp_kill_switch"
+  audit_log: "logs/audit.jsonl"
+  max_file_write_bytes: 2097152
+  max_output_chars: 8000
+  default_timeout_sec: 60
+  max_timeout_sec: 300
+
+execution:
+  allowed_binaries:
+    - "git"
+    - "python"
+    - "py"
+    - "pytest"
+    - "uv"
+    - "cmake"
+    - "ctest"
+    - "nvidia-smi"
+    - "node"
+    - "npm"
+    - "pip"
+    - "rg"
+  wsl_allowed_binaries:
+    - "git"
+    - "python3"
+    - "python"
+    - "pytest"
+    - "cmake"
+    - "ctest"
+    - "colcon"
+    - "make"
+    - "ninja"
+    - "ls"
+    - "cat"
+    - "head"
+    - "tail"
+    - "rg"
+    - "find"
+    - "which"
+    - "uname"
+    - "df"
+    - "free"
+    - "nvidia-smi"
+  dangerous_tokens:
+    - "--force"
+    - "--force-with-lease"
+    - "-rf"
+    - "-fr"
+    - "--no-preserve-root"
+    - "format"
+    - "shutdown"
+    - "reboot"
+    - "mkfs"
+    - "dd"
+    - "Remove-Item"
+    - "reg.exe"
+    - "cipher"
+  blocked_subcommands:
+    git:
+      - ["push", "-f"]
+      - ["push", "--force"]
+      - ["reset", "--hard"]
+      - ["clean", "-fd"]
+      - ["clean", "-fdx"]
+      - ["filter-branch"]
+    rm:
+      - ["-rf"]
+      - ["-fr"]
+      - ["-r", "-f"]
+
+oauth:
+  allowed_redirect_hosts:
+    - "gemini.google.com"
+    - "vertexaisearch.cloud.google.com"
+    - "oauth-redirect.googleusercontent.com"
+    - "*.googleusercontent.com"
+    - "*.google.com"
+    - "localhost"
+    - "127.0.0.1"
+  access_token_ttl_sec: 86400
+  refresh_token_ttl_sec: 2592000
+  auth_code_ttl_sec: 300
